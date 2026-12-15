@@ -1,0 +1,47 @@
+[
+  {
+    "obs_id": "OBS_SYNTH_001",
+    "entity_id": "SYNTH_001",
+    "field_id": "book_to_market",
+    "mantissa_i64": 6240,
+    "scale_pow10": 4,
+    "economic_end_ms": 1727654400000,
+    "source_release_ms": 1729814400000,
+    "source_acceptance_ms": 1729818000000,
+    "vendor_available_ms": 1729900800000,
+    "first_observed_ms": 1729900800000,
+    "pit_grade": "A",
+    "is_restatement": false,
+    "supersedes_obs_id": null
+  },
+  {
+    "obs_id": "OBS_LEAK_10KA",
+    "entity_id": "SYNTH_003",
+    "field_id": "restated_eps",
+    "mantissa_i64": 310,
+    "scale_pow10": 2,
+    "economic_end_ms": 1727654400000,
+    "source_release_ms": 1731500000000,
+    "source_acceptance_ms": 1731503600000,
+    "vendor_available_ms": 1731586400000,
+    "first_observed_ms": 1731586400000,
+    "pit_grade": "A",
+    "is_restatement": true,
+    "supersedes_obs_id": "OBS_ORIG_003"
+  },
+  {
+    "obs_id": "OBS_BACKFILL_D",
+    "entity_id": "SYNTH_004",
+    "field_id": "unverified_backfill",
+    "mantissa_i64": 115,
+    "scale_pow10": 2,
+    "economic_end_ms": 1727654400000,
+    "source_release_ms": 1729814400000,
+    "source_acceptance_ms": 1729818000000,
+    "vendor_available_ms": null,
+    "first_observed_ms": 1729900800000,
+    "pit_grade": "D",
+    "is_restatement": false,
+    "supersedes_obs_id": null
+  }
+]
