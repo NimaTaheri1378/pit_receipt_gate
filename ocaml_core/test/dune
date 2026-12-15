@@ -1,3 +1,4 @@
 (test
  (name test_pit_receipt_gate)
- (libraries base stdio pit_receipt_gate))
+ (package pit_receipt_gate)
+ (libraries pit_receipt_gate))
