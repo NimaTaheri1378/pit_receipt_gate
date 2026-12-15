@@ -1,12 +1,12 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pit-receipt-gate"
 version = "0.5.0"
 description = "Five-clock bitemporal point-in-time filtration linter, prefix-invariance checker, and RFC-6962 SHA-256 Merkle forecast receipt CLI"
-license = { text = "MIT OR Apache-2.0" }
+license = "MIT OR Apache-2.0"
 requires-python = ">=3.11"
 authors = [
   { name = "Nima Taheri Hosseinkhani", email = "Nt612@rutgers.edu" }
@@ -16,8 +16,6 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
-  "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
