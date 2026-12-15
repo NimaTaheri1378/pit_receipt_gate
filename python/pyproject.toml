@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pit-receipt-gate"
+version = "0.5.0"
+description = "Five-clock bitemporal point-in-time filtration linter, prefix-invariance checker, and RFC-6962 SHA-256 Merkle forecast receipt CLI"
+readme = "../README.md"
+license = { text = "MIT OR Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Nima Taheri Hosseinkhani", email = "Nt612@rutgers.edu" }
+]
+keywords = ["point-in-time", "bitemporal", "data-leakage", "merkle-tree", "reproducibility", "edgar", "backtesting", "ai-evaluation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.optional-dependencies]
+arrow = ["pyarrow>=16.0", "polars>=1.0"]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://farsight-preview.pages.dev/"
+Repository = "https://github.com/NimaTaheri1378/pit_receipt_gate"
+"51-Trap Interactive Playground" = "https://farsight-preview.pages.dev/omega_flagship_bundle/ctf_51trap_interactive_playground.html"
+
+[project.scripts]
+pit-gate = "pit_receipt_gate.cli:main"
