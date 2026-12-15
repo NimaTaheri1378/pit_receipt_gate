@@ -1,4 +1,5 @@
 (executable
  (name pit_gate_cli)
  (public_name pit-gate-ocaml)
- (libraries base stdio yojson pit_receipt_gate))
+ (package pit_receipt_gate)
+ (libraries pit_receipt_gate))
