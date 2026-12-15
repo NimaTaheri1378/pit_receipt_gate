@@ -1,0 +1,4 @@
+(library
+ (name pit_receipt_gate)
+ (public_name pit_receipt_gate)
+ (libraries base stdio yojson digestif zarith))
