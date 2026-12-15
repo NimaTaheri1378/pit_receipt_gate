@@ -1,0 +1,62 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Nima Taheri Hosseinkhani",
+    "email": "Nt612@rutgers.edu",
+    "description": "Ph.D. researcher in Finance & Econometrics at Rutgers Business School maintaining open-source point-in-time bitemporal verification and anti-leakage tooling.",
+    "webpageUrl": {
+      "url": "https://farsight-preview.pages.dev/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "pit-receipt-gate",
+      "name": "pit_receipt_gate",
+      "description": "Dual MIT/Apache-2.0 OCaml 5 and zero-copy Python PyArrow/Polars 5-clock bitemporal linter and RFC-6962 SHA-256 Merkle receipt verifier preventing look-ahead leakage in longitudinal and financial datasets.",
+      "webpageUrl": {
+        "url": "https://farsight-preview.pages.dev/omega_flagship_bundle/ctf_51trap_interactive_playground.html"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/NimaTaheri1378/pit_receipt_gate"
+      },
+      "licenses": [
+        "spdx:MIT",
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "data-integrity",
+        "ocaml",
+        "python",
+        "pyarrow",
+        "reproducibility",
+        "fintech",
+        "ai-safety"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "direct-grant",
+        "type": "other",
+        "description": "Direct open-source maintenance and milestone grants via email (Nt612@rutgers.edu) or GitHub Sponsors."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "cli-and-exchange-calendars",
+        "status": "active",
+        "name": "Standalone Zero-Copy Arrow CLI & Global Exchange Session Calendars",
+        "description": "Package <10MB static CLI binaries, NYSE/NSE/LSE exchange-session holiday calendars, and CI GitHub Action leakage gates.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "direct-grant"
+        ]
+      }
+    ]
+  }
+}
