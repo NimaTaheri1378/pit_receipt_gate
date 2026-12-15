@@ -64,7 +64,7 @@ Raw Bitemporal Row
 
 | Path | Description |
 |---|---|
-| `ocaml_core/` | Reference OCaml 5.1+ kernel (`Base`, `Yojson`, `Digestif`, `Zarith`) using GADTs (`type _ admissible_grade`) so `Grade_D` records cannot inhabit `'grade Admitted_observation.t` at compile time. |
+| `ocaml_core/` | Reference OCaml 5.1+ kernel (`Stdlib`, `Digestif`, `Zarith`) using GADTs (`type _ admissible_grade`) so `Grade_D` records cannot inhabit `'grade Admitted_observation.t` at compile time. |
 | `python/` | Zero-dependency Python 3.11+ package and `pit-gate` CLI implementing identical five-clock rules, prefix-invariance checks, and byte-identical SHA-256 Merkle receipts (optional `pyarrow` / `polars` extras). |
 | `examples/` | Bundled synthetic CI fixtures demonstrating valid admission, future-leakage and Grade-D rejection, prefix invariance, and Merkle tamper detection (zero proprietary vendor data). |
 | `funding.json` | Machine-readable [FLOSS/fund](https://floss.fund/) v1.0.0 open-source manifest. |
