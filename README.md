@@ -2,6 +2,7 @@
 
 **Bitemporal five-clock leakage linter, prefix-invariance verifier, and domain-separated SHA-256 Merkle receipts for longitudinal ML, financial filings, and AI agent benchmarks.**
 
+[![CI](https://github.com/NimaTaheri1378/pit_receipt_gate/actions/workflows/ci.yml/badge.svg)](https://github.com/NimaTaheri1378/pit_receipt_gate/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT-APACHE)
 [![OCaml 5.1+](https://img.shields.io/badge/OCaml-5.1%2B-EC6813.svg)](ocaml_core/dune-project)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](python/pyproject.toml)
@@ -35,28 +36,28 @@ Raw Bitemporal Row
   └─ first_observed_ms       (local immutable capture clock)
           │
           ▼  conservative_usable_ms = max(non-null arrival clocks)
-┌──────────────────────────────────────────────────────────────────┐
-│ 1. Five-Clock Gate (`Pit_clocks` / `check-clocks`)              │
-│    • Static OCaml GADT `'g admissible_grade` blocks Grade D     │
-│    • Rejects usable_ms > decision_freeze_ms (look-ahead)        │
-│    • Rejects economic_end_ms > usable_ms (causality inversion)  │
-│    • Rejects is_restatement=true without supersedes_obs_id      │
-└──────────────────────────────────────────────────────────────────┘
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ 1. Five-Clock Gate (`Pit_clocks` / `check-clocks`)              │
+  │    • Static OCaml GADT `'g admissible_grade` blocks Grade D     │
+  │    • Rejects usable_ms > decision_freeze_ms (look-ahead)        │
+  │    • Rejects economic_end_ms > usable_ms (causality inversion)  │
+  │    • Rejects is_restatement=true without supersedes_obs_id      │
+  └──────────────────────────────────────────────────────────────────┘
           │
           ▼
-┌──────────────────────────────────────────────────────────────────┐
-│ 2. Prefix-Invariance Gate (`Prefix_invariance` / `check-prefix`)│
-│    • Hashes canonical (entity_id, field_id) cells on [t0 .. F]  │
-│    • Verifies 0 historical bytes mutate when [F + Δ] arrives    │
-└──────────────────────────────────────────────────────────────────┘
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ 2. Prefix-Invariance Gate (`Prefix_invariance` / `check-prefix`)│
+  │    • Hashes canonical (entity_id, field_id) cells on [t0 .. F]  │
+  │    • Verifies 0 historical bytes mutate when [F + Δ] arrives    │
+  └──────────────────────────────────────────────────────────────────┘
           │
           ▼
-┌──────────────────────────────────────────────────────────────────┐
-│ 3. Merkle Forecast Receipt (`Forecast_receipt` / `stamp-receipt`)│
-│    • RFC-6962 domain-separated SHA-256 tree (0x00 leaf / 0x01)  │
-│    • O(log N) inclusion proofs + RFC 3161 / OpenTimestamps hook │
-│    • 4-state automaton blocks promoting backtests to prospective│
-└──────────────────────────────────────────────────────────────────┘
+  ┌──────────────────────────────────────────────────────────────────┐
+  │ 3. Merkle Forecast Receipt (`Forecast_receipt` / `stamp-receipt`)│
+  │    • RFC-6962 domain-separated SHA-256 tree (0x00 leaf / 0x01)  │
+  │    • O(log N) inclusion proofs + RFC 3161 / OpenTimestamps hook │
+  │    • 4-state automaton blocks promoting backtests to prospective│
+  └──────────────────────────────────────────────────────────────────┘
 ```
 
 ### Repository Layout
