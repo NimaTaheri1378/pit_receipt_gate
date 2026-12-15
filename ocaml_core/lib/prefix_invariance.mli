@@ -1,7 +1,5 @@
-open! Base
-
-(** Deterministic Prefix-Invariance Verifier (§12.4).
-    Verifies that computing feature/score outputs at [freeze_t] on [t0 .. freeze_t]
+(** Deterministic Prefix-Invariance Verifier.
+    Verifies that computing feature or score outputs at [freeze_t] on [t0 .. freeze_t]
     yields byte-identical row digests when future observations [freeze_t + delta]
     are appended to the event log. *)
 
@@ -11,7 +9,6 @@ module Row_digest : sig
     ; field_id : string
     ; sha256_hex : string
     }
-  [@@deriving compare, equal, sexp_of]
 
   val of_canonical_cell : entity_id:string -> field_id:string -> payload:string -> t
 end
@@ -24,9 +21,14 @@ module Prefix_violation : sig
         ; truncated_sha256 : string
         ; extended_sha256 : string
         }
-    | Historical_row_disappeared of { entity_id : string; field_id : string }
-    | Spurious_retroactive_row of { entity_id : string; field_id : string }
-  [@@deriving compare, equal, sexp_of]
+    | Historical_row_disappeared of
+        { entity_id : string
+        ; field_id : string
+        }
+    | Spurious_retroactive_row of
+        { entity_id : string
+        ; field_id : string
+        }
 
   val to_string : t -> string
 end
@@ -34,5 +36,5 @@ end
 val verify_prefix_invariance
   :  truncated_at_freeze:Row_digest.t list
   -> extended_with_future:Row_digest.t list
-  -> (string, Prefix_violation.t list) Result.t
-(** Returns [Ok slice_merkle_digest] when 100% prefix-invariant, or [Error violations]. *)
+  -> (string, Prefix_violation.t list) result
+(** Returns [Ok slice_digest] when 100% prefix-invariant, or [Error violations]. *)

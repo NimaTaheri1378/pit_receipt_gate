@@ -1,13 +1,13 @@
-open! Base
-
 module Epoch_ms = struct
-  type t = int64 [@@deriving compare, equal, sexp_of, hash]
+  type t = int64
 
+  let compare = Int64.compare
+  let equal = Int64.equal
   let of_int64 x = x
   let to_int64 x = x
-  let ( <= ) a b = Int64.(a <= b)
-  let ( > ) a b = Int64.(a > b)
-  let max a b = if Int64.(a >= b) then a else b
+  let ( <= ) a b = Int64.compare a b <= 0
+  let ( > ) a b = Int64.compare a b > 0
+  let max a b = if Int64.compare a b >= 0 then a else b
 end
 
 module Fixed_decimal = struct
@@ -42,7 +42,6 @@ type raw_grade_tag =
   | Tag_B
   | Tag_C
   | Tag_D
-[@@deriving compare, equal, sexp_of]
 
 let grade_code : type g. g admissible_grade -> string = function
   | Grade_A_captured_accession -> "A"
@@ -58,24 +57,27 @@ module Five_clocks = struct
     ; vendor_available_at : Epoch_ms.t option
     ; first_observed_at : Epoch_ms.t
     }
-  [@@deriving compare, equal, sexp_of]
 
   let conservative_usable_at t =
     let candidates =
-      List.filter_opt
+      List.filter_map
+        Fun.id
         [ t.source_release_at
         ; t.source_acceptance_at
         ; t.vendor_available_at
         ; Some t.first_observed_at
         ]
     in
-    List.fold candidates ~init:t.first_observed_at ~f:Epoch_ms.max
+    List.fold_left Epoch_ms.max t.first_observed_at candidates
   ;;
 end
 
 module Rejection_reason = struct
   type t =
-    | Unadmissible_grade_d of { entity_id : string; field_id : string }
+    | Unadmissible_grade_d of
+        { entity_id : string
+        ; field_id : string
+        }
     | Future_leakage_violation of
         { entity_id : string
         ; field_id : string
@@ -89,7 +91,6 @@ module Rejection_reason = struct
         ; usable_at : Epoch_ms.t
         }
     | Missing_revision_provenance of { obs_id : string }
-  [@@deriving compare, equal, sexp_of]
 
   let to_string = function
     | Unadmissible_grade_d { entity_id; field_id } ->
@@ -131,7 +132,7 @@ module Admitted_observation = struct
     ~entity_id
     ~field_id
     ~value
-    ~clocks
+    ~(clocks : Five_clocks.t)
     ~is_restatement
     ~supersedes_obs_id
     ~grade
@@ -140,12 +141,12 @@ module Admitted_observation = struct
     let usable_at = Five_clocks.conservative_usable_at clocks in
     if is_restatement && Option.is_none supersedes_obs_id
     then Error (Rejection_reason.Missing_revision_provenance { obs_id })
-    else if Epoch_ms.(clocks.economic_end > usable_at)
+    else if Epoch_ms.( > ) clocks.economic_end usable_at
     then
       Error
         (Rejection_reason.Causality_inversion
            { entity_id; field_id; economic_end = clocks.economic_end; usable_at })
-    else if Epoch_ms.(usable_at > decision_freeze_at)
+    else if Epoch_ms.( > ) usable_at decision_freeze_at
     then
       Error
         (Rejection_reason.Future_leakage_violation
@@ -177,51 +178,47 @@ module Admitted_observation = struct
     ~raw_grade
     ~decision_freeze_at
     =
-    let open Result.Let_syntax in
     match raw_grade with
     | Tag_D -> Error (Rejection_reason.Unadmissible_grade_d { entity_id; field_id })
     | Tag_A ->
-      let%map o =
-        admit_typed
-          ~obs_id
-          ~entity_id
-          ~field_id
-          ~value
-          ~clocks
-          ~is_restatement
-          ~supersedes_obs_id
-          ~grade:Grade_A_captured_accession
-          ~decision_freeze_at
-      in
-      Packed o
+      Result.map
+        (fun o -> Packed o)
+        (admit_typed
+           ~obs_id
+           ~entity_id
+           ~field_id
+           ~value
+           ~clocks
+           ~is_restatement
+           ~supersedes_obs_id
+           ~grade:Grade_A_captured_accession
+           ~decision_freeze_at)
     | Tag_B ->
-      let%map o =
-        admit_typed
-          ~obs_id
-          ~entity_id
-          ~field_id
-          ~value
-          ~clocks
-          ~is_restatement
-          ~supersedes_obs_id
-          ~grade:Grade_B_verified_vintage
-          ~decision_freeze_at
-      in
-      Packed o
+      Result.map
+        (fun o -> Packed o)
+        (admit_typed
+           ~obs_id
+           ~entity_id
+           ~field_id
+           ~value
+           ~clocks
+           ~is_restatement
+           ~supersedes_obs_id
+           ~grade:Grade_B_verified_vintage
+           ~decision_freeze_at)
     | Tag_C ->
-      let%map o =
-        admit_typed
-          ~obs_id
-          ~entity_id
-          ~field_id
-          ~value
-          ~clocks
-          ~is_restatement
-          ~supersedes_obs_id
-          ~grade:Grade_C_documented_lag_rule
-          ~decision_freeze_at
-      in
-      Packed o
+      Result.map
+        (fun o -> Packed o)
+        (admit_typed
+           ~obs_id
+           ~entity_id
+           ~field_id
+           ~value
+           ~clocks
+           ~is_restatement
+           ~supersedes_obs_id
+           ~grade:Grade_C_documented_lag_rule
+           ~decision_freeze_at)
   ;;
 
   let canonical_digest_input (Packed o) =
