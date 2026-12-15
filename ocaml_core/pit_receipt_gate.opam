@@ -1,0 +1,21 @@
+opam-version: "2.0"
+name: "pit_receipt_gate"
+version: "0.5.0"
+synopsis: "Type-safe 5-clock point-in-time filtration, prefix-invariance linter, and SHA-256 Merkle receipts"
+description: "Bitemporal five-clock leakage linter, prefix-invariance verifier, and RFC-6962 domain-separated SHA-256 Merkle receipts using OCaml 5 GADTs."
+maintainer: ["Nima Taheri Hosseinkhani <Nt612@rutgers.edu>"]
+authors: ["Nima Taheri Hosseinkhani <Nt612@rutgers.edu>"]
+license: "MIT OR Apache-2.0"
+homepage: "https://farsight-preview.pages.dev/"
+bug-reports: "https://github.com/NimaTaheri1378/pit_receipt_gate/issues"
+dev-repo: "git+https://github.com/NimaTaheri1378/pit_receipt_gate.git"
+depends: [
+  "ocaml" {>= "5.1.0"}
+  "dune" {>= "3.10"}
+  "digestif" {>= "1.1.0"}
+  "zarith" {>= "1.12"}
+]
+build: [
+  ["dune" "build" "-p" name "-j" jobs]
+  ["dune" "runtest" "-p" name "-j" jobs] {with-test}
+]
