@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-suite-and-cli:
+    name: Python 3.11/3.12 Synthetic Suite & CLI Gates
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package & pytest
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install -e ./python
+      - name: Run 64+ deterministic synthetic assertions
+        run: |
+          pytest python/tests/test_pit_gate_synthetic.py -q
+          python -m unittest discover -s python/tests -p "test_*.py" -v
+      - name: Verify CLI gates on bundled fixtures
+        run: |
+          pit-gate check-clocks --input examples/clocks_valid.json --freeze-ms 1730000000000
+          pit-gate check-prefix --truncated examples/prefix_truncated.json --extended examples/prefix_extended.json
+          pit-gate verify-receipt --receipt examples/receipt_2026_11.json --leaves-json examples/leaves.json
+          if pit-gate check-clocks --input examples/clocks_leak.json --freeze-ms 1730000000000; then exit 1; fi
+          if pit-gate verify-receipt --receipt examples/receipt_2026_11.json --leaves-json examples/leaves_tampered.json; then exit 1; fi
